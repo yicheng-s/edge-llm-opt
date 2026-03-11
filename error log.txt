@@ -1,0 +1,62 @@
+INFO :      [SUMMARY]
+INFO :      Run finished 5 round(s) in 169.20s
+INFO :          History (loss, distributed):
+INFO :                  round 1: 0.043521707905771576
+INFO :                  round 2: 0.022171773859129724
+INFO :                  round 3: 0.01321086026063699
+INFO :                  round 4: 0.007555075170347135
+INFO :                  round 5: 0.00604003267396868
+INFO :          History (loss, centralized):
+INFO :                  round 0: 2.3047650634765624
+INFO :                  round 1: 1.364055206298828
+INFO :                  round 2: 0.6938658494949341
+INFO :                  round 3: 0.4004913990497589
+INFO :                  round 4: 0.236343399143219
+INFO :                  round 5: 0.1842522878229618
+INFO :          History (metrics, centralized):
+INFO :          {'accuracy': [(0, 0.1015),
+INFO :                        (1, 0.6025),
+INFO :                        (2, 0.7752),
+INFO :                        (3, 0.8696),
+INFO :                        (4, 0.932),
+INFO :                        (5, 0.9469)]}
+INFO :
+Simulation for none finished.
+
+--- Running experiment for PRUNING_STRATEGY: magnitude ---
+E:\Code\Python\Project\client.py:93: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+  labels = np.array(trainset.targets) if hasattr(trainset, 'targets') else np.array(trainset.labels)
+Starting FL simulation for magnitude with 5 clients.
+WARNING :   DEPRECATED FEATURE: flwr.simulation.start_simulation() is deprecated.
+        Instead, use the `flwr run` CLI command to start a local simulation in your Flower app, as shown for example below:
+
+                $ flwr new  # Create a new Flower app from a template
+
+                $ flwr run  # Run the Flower app in Simulation Mode
+
+        Using `start_simulation()` is deprecated.
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+
+INFO :      Starting Flower simulation, config: num_rounds=5, no round_timeout
+E:\Anaconda\envs\ambit_fl_env\Lib\site-packages\ray\_private\client_mode_hook.py:104: FutureWarning: `local_mode` is an experimental feature that is no longer maintained and will be removed in the near future. For debugging consider using the Ray distributed debugger.
+  return func(*args, **kwargs)
+2025-11-07 20:30:49,383 INFO worker.py:2012 -- Started a local Ray instance.
+INFO :      Flower VCE: Ray initialized with resources: {'CPU': 12.0, 'node:__internal_head__': 1.0, 'node:127.0.0.1': 1.0, 'object_store_memory': 2200681267.0, 'memory': 5134922957.0}
+INFO :      Optimize your simulation with Flower VCE: https://flower.ai/docs/framework/how-to-run-simulations.html
+INFO :      Flower VCE: Resources for each Virtual Client: {'num_cpus': 1, 'num_gpus': 0.25}
+WARNING :   The ActorPool is empty. The system (CPUs=12.0, GPUs=0) does not meet the criteria to host at least one client with resources: {'num_cpus': 1, 'num_gpus': 0.25}. Lowering these resources could help.
+Traceback (most recent call last):
+  File "E:\Code\Python\Project\main.py", line 116, in <module>
+    history = fl.simulation.start_simulation(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Anaconda\envs\ambit_fl_env\Lib\site-packages\flwr\simulation\legacy_app.py", line 311, in start_simulation
+    pool = VirtualClientEngineActorPool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Anaconda\envs\ambit_fl_env\Lib\site-packages\flwr\simulation\ray_transport\ray_actor.py", line 178, in __init__
+    num_actors = pool_size_from_resources(client_resources)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Anaconda\envs\ambit_fl_env\Lib\site-packages\flwr\simulation\ray_transport\ray_actor.py", line 135, in pool_size_from_resources
+    raise ValueError(
+ValueError: ActorPool is empty. Stopping Simulation. Check `num_cpus` and/or `num_gpus` passed to the simulation engine
